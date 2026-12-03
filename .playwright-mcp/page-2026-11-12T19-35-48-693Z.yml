@@ -1,0 +1,47 @@
+- generic [active] [ref=f12e1]:
+  - navigation [ref=f12e2]:
+    - generic [ref=f12e3]:
+      - link [ref=f12e4] [cursor=pointer]:
+        - /url: /
+      - list [ref=f12e7]:
+        - listitem [ref=f12e8]:
+          - link " Home" [ref=f12e9] [cursor=pointer]:
+            - /url: /
+            - generic [ref=f12e10]: 
+            - text: Home
+        - listitem [ref=f12e11]:
+          - link " Find Owners" [ref=f12e12] [cursor=pointer]:
+            - /url: /owners/find
+            - generic [ref=f12e13]: 
+            - text: Find Owners
+        - listitem [ref=f12e14]:
+          - link " Veterinarians" [ref=f12e15] [cursor=pointer]:
+            - /url: /vets.html
+            - generic [ref=f12e16]: 
+            - text: Veterinarians
+        - listitem [ref=f12e17]:
+          - link " Error" [ref=f12e18] [cursor=pointer]:
+            - /url: /oups
+            - generic [ref=f12e19]: 
+            - text: Error
+  - generic [ref=f12e21]:
+    - heading "Owner" [level=2] [ref=f12e22]
+    - generic [ref=f12e23]:
+      - generic [ref=f12e24]:
+        - generic [ref=f12e25]:
+          - generic [ref=f12e26]: First Name
+          - textbox "First Name" [ref=f12e29]
+        - generic [ref=f12e30]:
+          - generic [ref=f12e31]: Last Name
+          - textbox "Last Name" [ref=f12e34]
+        - generic [ref=f12e35]:
+          - generic [ref=f12e36]: Address
+          - textbox "Address" [ref=f12e39]
+        - generic [ref=f12e40]:
+          - generic [ref=f12e41]: City
+          - textbox "City" [ref=f12e44]
+        - generic [ref=f12e45]:
+          - generic [ref=f12e46]: Telephone
+          - textbox "Telephone" [ref=f12e49]
+      - button "Add Owner" [ref=f12e52] [cursor=pointer]
+    - img "VMware Tanzu Logo" [ref=f12e56]

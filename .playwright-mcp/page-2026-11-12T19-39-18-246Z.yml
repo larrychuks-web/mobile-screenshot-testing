@@ -1,0 +1,29 @@
+- generic [active] [ref=f33e1]:
+  - navigation [ref=f33e2]:
+    - generic [ref=f33e3]:
+      - link [ref=f33e4] [cursor=pointer]:
+        - /url: /
+      - list [ref=f33e7]:
+        - listitem [ref=f33e8]:
+          - link " Home" [ref=f33e9] [cursor=pointer]:
+            - /url: /
+            - generic [ref=f33e10]: 
+            - text: Home
+        - listitem [ref=f33e11]:
+          - link " Find Owners" [ref=f33e12] [cursor=pointer]:
+            - /url: /owners/find
+            - generic [ref=f33e13]: 
+            - text: Find Owners
+        - listitem [ref=f33e14]:
+          - link " Veterinarians" [ref=f33e15] [cursor=pointer]:
+            - /url: /vets.html
+            - generic [ref=f33e16]: 
+            - text: Veterinarians
+        - listitem [ref=f33e17]:
+          - link " Error" [ref=f33e18] [cursor=pointer]:
+            - /url: /oups
+            - generic [ref=f33e19]: 
+            - text: Error
+  - generic [ref=f33e21]:
+    - heading "Welcome" [level=2] [ref=f33e22]
+    - img "VMware Tanzu Logo" [ref=f33e29]

@@ -1,0 +1,50 @@
+- generic [active] [ref=f25e1]:
+  - navigation [ref=f25e2]:
+    - generic [ref=f25e3]:
+      - link [ref=f25e4] [cursor=pointer]:
+        - /url: /
+      - list [ref=f25e7]:
+        - listitem [ref=f25e8]:
+          - link " Home" [ref=f25e9] [cursor=pointer]:
+            - /url: /
+            - generic [ref=f25e10]: 
+            - text: Home
+        - listitem [ref=f25e11]:
+          - link " Find Owners" [ref=f25e12] [cursor=pointer]:
+            - /url: /owners/find
+            - generic [ref=f25e13]: 
+            - text: Find Owners
+        - listitem [ref=f25e14]:
+          - link " Veterinarians" [ref=f25e15] [cursor=pointer]:
+            - /url: /vets.html
+            - generic [ref=f25e16]: 
+            - text: Veterinarians
+        - listitem [ref=f25e17]:
+          - link " Error" [ref=f25e18] [cursor=pointer]:
+            - /url: /oups
+            - generic [ref=f25e19]: 
+            - text: Error
+  - generic [ref=f25e21]:
+    - heading "New Pet" [level=2] [ref=f25e22]
+    - generic [ref=f25e23]:
+      - generic [ref=f25e24]:
+        - generic [ref=f25e25]:
+          - generic [ref=f25e26]: Owner
+          - generic [ref=f25e27]: QaFlow20261112 Owner
+        - generic [ref=f25e28]:
+          - generic [ref=f25e29]: Name
+          - textbox "Name" [ref=f25e32]
+        - generic [ref=f25e33]:
+          - generic [ref=f25e34]: Birth Date
+          - textbox "Birth Date" [ref=f25e37]
+        - generic [ref=f25e38]:
+          - generic [ref=f25e39]: Type
+          - combobox "Type" [ref=f25e41]:
+            - option "bird" [selected]
+            - option "cat"
+            - option "dog"
+            - option "hamster"
+            - option "lizard"
+            - option "snake"
+      - button "Add Pet" [ref=f25e44] [cursor=pointer]
+    - img "VMware Tanzu Logo" [ref=f25e48]

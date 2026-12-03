@@ -1,0 +1,14 @@
+[   38937ms] TypeError: Cannot read properties of null (reading 'style')
+    at http://localhost:8080/owners/2:137:51
+[   81103ms] TypeError: Cannot read properties of null (reading 'style')
+    at http://localhost:8080/owners/11;jsessionid=370569C0C5F174CD8646B42EF9E79A5F:114:49
+[   96573ms] TypeError: Cannot read properties of null (reading 'style')
+    at http://localhost:8080/owners/11:140:49
+[  133899ms] TypeError: Cannot read properties of null (reading 'style')
+    at http://localhost:8080/owners/12:114:49
+[  148587ms] TypeError: Cannot read properties of null (reading 'style')
+    at http://localhost:8080/owners/12:140:49
+[  171954ms] TypeError: Cannot read properties of null (reading 'style')
+    at http://localhost:8080/owners/11:137:51
+[  191243ms] TypeError: Cannot read properties of null (reading 'style')
+    at http://localhost:8080/owners/11:143:49

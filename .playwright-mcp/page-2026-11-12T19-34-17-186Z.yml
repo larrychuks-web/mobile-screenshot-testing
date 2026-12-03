@@ -1,0 +1,54 @@
+- generic [active] [ref=f2e1]:
+  - navigation [ref=f2e2]:
+    - generic [ref=f2e3]:
+      - link [ref=f2e4] [cursor=pointer]:
+        - /url: /
+      - list [ref=f2e7]:
+        - listitem [ref=f2e8]:
+          - link " Home" [ref=f2e9] [cursor=pointer]:
+            - /url: /
+            - generic [ref=f2e10]: 
+            - text: Home
+        - listitem [ref=f2e11]:
+          - link " Find Owners" [ref=f2e12] [cursor=pointer]:
+            - /url: /owners/find
+            - generic [ref=f2e13]: 
+            - text: Find Owners
+        - listitem [ref=f2e14]:
+          - link " Veterinarians" [ref=f2e15] [cursor=pointer]:
+            - /url: /vets.html
+            - generic [ref=f2e16]: 
+            - text: Veterinarians
+        - listitem [ref=f2e17]:
+          - link " Error" [ref=f2e18] [cursor=pointer]:
+            - /url: /oups
+            - generic [ref=f2e19]: 
+            - text: Error
+  - generic [ref=f2e21]:
+    - heading "Owners" [level=2] [ref=f2e22]
+    - table [ref=f2e23]:
+      - rowgroup [ref=f2e24]:
+        - row [ref=f2e25]:
+          - columnheader "Name" [ref=f2e26]
+          - columnheader "Address" [ref=f2e27]
+          - columnheader "City" [ref=f2e28]
+          - columnheader "Telephone" [ref=f2e29]
+          - columnheader "Pets" [ref=f2e30]
+      - rowgroup [ref=f2e31]:
+        - row [ref=f2e32]:
+          - cell [ref=f2e33]:
+            - link "Betty Davis" [ref=f2e34] [cursor=pointer]:
+              - /url: /owners/2
+          - cell "638 Cardinal Ave." [ref=f2e35]
+          - cell "Sun Prairie" [ref=f2e36]
+          - cell "6085551749" [ref=f2e37]
+          - cell "Basil" [ref=f2e38]
+        - row [ref=f2e39]:
+          - cell [ref=f2e40]:
+            - link "Harold Davis" [ref=f2e41] [cursor=pointer]:
+              - /url: /owners/4
+          - cell "563 Friendly St." [ref=f2e42]
+          - cell "Windsor" [ref=f2e43]
+          - cell "6085553198" [ref=f2e44]
+          - cell "Iggy" [ref=f2e45]
+    - img "VMware Tanzu Logo" [ref=f2e49]

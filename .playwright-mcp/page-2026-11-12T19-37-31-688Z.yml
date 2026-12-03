@@ -1,0 +1,50 @@
+- generic [active] [ref=f24e1]:
+  - navigation [ref=f24e2]:
+    - generic [ref=f24e3]:
+      - link [ref=f24e4] [cursor=pointer]:
+        - /url: /
+      - list [ref=f24e7]:
+        - listitem [ref=f24e8]:
+          - link " Home" [ref=f24e9] [cursor=pointer]:
+            - /url: /
+            - generic [ref=f24e10]: 
+            - text: Home
+        - listitem [ref=f24e11]:
+          - link " Find Owners" [ref=f24e12] [cursor=pointer]:
+            - /url: /owners/find
+            - generic [ref=f24e13]: 
+            - text: Find Owners
+        - listitem [ref=f24e14]:
+          - link " Veterinarians" [ref=f24e15] [cursor=pointer]:
+            - /url: /vets.html
+            - generic [ref=f24e16]: 
+            - text: Veterinarians
+        - listitem [ref=f24e17]:
+          - link " Error" [ref=f24e18] [cursor=pointer]:
+            - /url: /oups
+            - generic [ref=f24e19]: 
+            - text: Error
+  - generic [ref=f24e21]:
+    - heading "Owner" [level=2] [ref=f24e22]
+    - generic [ref=f24e23]:
+      - generic [ref=f24e24]:
+        - generic [ref=f24e25]:
+          - generic [ref=f24e26]: First Name
+          - textbox "First Name" [ref=f24e29]: QaInvalidPhone
+        - generic [ref=f24e30]:
+          - generic [ref=f24e31]: Last Name
+          - textbox "Last Name" [ref=f24e34]: Validation
+        - generic [ref=f24e35]:
+          - generic [ref=f24e36]: Address
+          - textbox "Address" [ref=f24e39]: 200 Test Lane
+        - generic [ref=f24e40]:
+          - generic [ref=f24e41]: City
+          - textbox "City" [ref=f24e44]: Testville
+        - generic [ref=f24e45]:
+          - generic [ref=f24e46]: Telephone
+          - generic [ref=f24e47]:
+            - textbox "Telephone" [ref=f24e49]: not-a-number
+            - generic [aria-hidden] [ref=f24e50]: 
+            - text: Telephone must be a 10-digit number
+      - button "Add Owner" [ref=f24e53] [cursor=pointer]
+    - img "VMware Tanzu Logo" [ref=f24e57]

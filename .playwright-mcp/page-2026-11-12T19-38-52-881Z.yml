@@ -1,0 +1,92 @@
+- generic [active] [ref=f32e1]:
+  - navigation [ref=f32e2]:
+    - generic [ref=f32e3]:
+      - link [ref=f32e4] [cursor=pointer]:
+        - /url: /
+      - list [ref=f32e7]:
+        - listitem [ref=f32e8]:
+          - link " Home" [ref=f32e9] [cursor=pointer]:
+            - /url: /
+            - generic [ref=f32e10]: 
+            - text: Home
+        - listitem [ref=f32e11]:
+          - link " Find Owners" [ref=f32e12] [cursor=pointer]:
+            - /url: /owners/find
+            - generic [ref=f32e13]: 
+            - text: Find Owners
+        - listitem [ref=f32e14]:
+          - link " Veterinarians" [ref=f32e15] [cursor=pointer]:
+            - /url: /vets.html
+            - generic [ref=f32e16]: 
+            - text: Veterinarians
+        - listitem [ref=f32e17]:
+          - link " Error" [ref=f32e18] [cursor=pointer]:
+            - /url: /oups
+            - generic [ref=f32e19]: 
+            - text: Error
+  - generic [ref=f32e21]:
+    - heading "Owners" [level=2] [ref=f32e22]
+    - table [ref=f32e23]:
+      - rowgroup [ref=f32e24]:
+        - row [ref=f32e25]:
+          - columnheader "Name" [ref=f32e26]
+          - columnheader "Address" [ref=f32e27]
+          - columnheader "City" [ref=f32e28]
+          - columnheader "Telephone" [ref=f32e29]
+          - columnheader "Pets" [ref=f32e30]
+      - rowgroup [ref=f32e31]:
+        - row [ref=f32e32]:
+          - cell [ref=f32e33]:
+            - link "George Franklin" [ref=f32e34] [cursor=pointer]:
+              - /url: /owners/1
+          - cell "110 W. Liberty St." [ref=f32e35]
+          - cell "Madison" [ref=f32e36]
+          - cell "6085551023" [ref=f32e37]
+          - cell "Leo" [ref=f32e38]
+        - row [ref=f32e39]:
+          - cell [ref=f32e40]:
+            - link "Betty Davis" [ref=f32e41] [cursor=pointer]:
+              - /url: /owners/2
+          - cell "638 Cardinal Ave." [ref=f32e42]
+          - cell "Sun Prairie" [ref=f32e43]
+          - cell "6085551749" [ref=f32e44]
+          - cell "Basil" [ref=f32e45]
+        - row [ref=f32e46]:
+          - cell [ref=f32e47]:
+            - link "Eduardo Rodriquez" [ref=f32e48] [cursor=pointer]:
+              - /url: /owners/3
+          - cell "2693 Commerce St." [ref=f32e49]
+          - cell "McFarland" [ref=f32e50]
+          - cell "6085558763" [ref=f32e51]
+          - cell "Jewel, Rosy" [ref=f32e52]
+        - row [ref=f32e53]:
+          - cell [ref=f32e54]:
+            - link "Harold Davis" [ref=f32e55] [cursor=pointer]:
+              - /url: /owners/4
+          - cell "563 Friendly St." [ref=f32e56]
+          - cell "Windsor" [ref=f32e57]
+          - cell "6085553198" [ref=f32e58]
+          - cell "Iggy" [ref=f32e59]
+        - row [ref=f32e60]:
+          - cell [ref=f32e61]:
+            - link "Peter McTavish" [ref=f32e62] [cursor=pointer]:
+              - /url: /owners/5
+          - cell "2387 S. Fair Way" [ref=f32e63]
+          - cell "Madison" [ref=f32e64]
+          - cell "6085552765" [ref=f32e65]
+          - cell "George" [ref=f32e66]
+    - generic [ref=f32e67]:
+      - text: pages [
+      - generic [ref=f32e68]: "1"
+      - link "2" [ref=f32e70] [cursor=pointer]:
+        - /url: /owners?page=2
+      - link "3" [ref=f32e72] [cursor=pointer]:
+        - /url: /owners?page=3
+      - text: "]"
+      - generic "First" [ref=f32e74]: 
+      - generic "Previous" [ref=f32e76]: 
+      - link "" [ref=f32e78] [cursor=pointer]:
+        - /url: /owners?page=2
+      - link "" [ref=f32e80] [cursor=pointer]:
+        - /url: /owners?page=3
+    - img "VMware Tanzu Logo" [ref=f32e84]

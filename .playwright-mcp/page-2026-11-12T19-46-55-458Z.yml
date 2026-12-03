@@ -1,0 +1,50 @@
+- generic [ref=f4e1]:
+  - navigation [ref=f4e2]:
+    - generic [ref=f4e3]:
+      - link [ref=f4e4] [cursor=pointer]:
+        - /url: /
+      - list [ref=f4e7]:
+        - listitem [ref=f4e8]:
+          - link " Home" [ref=f4e9] [cursor=pointer]:
+            - /url: /
+            - generic [ref=f4e10]: 
+            - text: Home
+        - listitem [ref=f4e11]:
+          - link " Find Owners" [ref=f4e12] [cursor=pointer]:
+            - /url: /owners/find
+            - generic [ref=f4e13]: 
+            - text: Find Owners
+        - listitem [ref=f4e14]:
+          - link " Veterinarians" [ref=f4e15] [cursor=pointer]:
+            - /url: /vets.html
+            - generic [ref=f4e16]: 
+            - text: Veterinarians
+        - listitem [ref=f4e17]:
+          - link " Error" [ref=f4e18] [cursor=pointer]:
+            - /url: /oups
+            - generic [ref=f4e19]: 
+            - text: Error
+  - generic [ref=f4e21]:
+    - heading "New Pet" [level=2] [ref=f4e22]
+    - generic [ref=f4e23]:
+      - generic [ref=f4e24]:
+        - generic [ref=f4e25]:
+          - generic [ref=f4e26]: Owner
+          - generic [ref=f4e27]: QaPetOwner20261112 QATest
+        - generic [ref=f4e28]:
+          - generic [ref=f4e29]: Name
+          - textbox "Name" [ref=f4e32]: QaBingo20261112
+        - generic [ref=f4e33]:
+          - generic [ref=f4e34]: Birth Date
+          - textbox "Birth Date" [active] [ref=f4e37]: 2021-02-03
+        - generic [ref=f4e38]:
+          - generic [ref=f4e39]: Type
+          - combobox "Type" [ref=f4e41]:
+            - option "bird"
+            - option "cat"
+            - option "dog" [selected]
+            - option "hamster"
+            - option "lizard"
+            - option "snake"
+      - button "Add Pet" [ref=f4e44] [cursor=pointer]
+    - img "VMware Tanzu Logo" [ref=f4e48]

@@ -1,0 +1,26 @@
+
+# Playwright
+node_modules/
+.gradle/
+.kotlin/
+**/build/
+local.properties
+.DS_Store
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
+/playwright/.auth/
+.vscode
+.vscode/mcp.json
+.mcp.json
+.env
+.browserstack.json
+capabilities.json
+*.rtf
+.idea/
+non-generated-prompt/
+challenge/
+master-engineering-prompt.md
+QA_Manager_Challenge_Screenshot_Testing.pdf
+review-prompt.md 

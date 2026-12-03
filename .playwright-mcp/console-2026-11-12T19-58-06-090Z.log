@@ -1,0 +1,4 @@
+[    3159ms] TypeError: Cannot read properties of null (reading 'style')
+    at http://localhost:8080/owners/11:140:51
+[ 2789329ms] TypeError: Cannot read properties of null (reading 'style')
+    at http://localhost:8080/owners/11:140:51

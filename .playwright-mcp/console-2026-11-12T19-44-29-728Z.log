@@ -1,0 +1,2 @@
+[   20169ms] TypeError: Cannot read properties of null (reading 'style')
+    at http://localhost:8080/owners/13;jsessionid=B5E95DE6A9390271EE68BFD1C1E6C9E5:114:49

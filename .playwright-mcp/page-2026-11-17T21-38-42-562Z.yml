@@ -1,0 +1,50 @@
+- generic [active] [ref=f17e1]:
+  - navigation [ref=f17e2]:
+    - generic [ref=f17e3]:
+      - link [ref=f17e4] [cursor=pointer]:
+        - /url: /
+      - list [ref=f17e7]:
+        - listitem [ref=f17e8]:
+          - link " Home" [ref=f17e9] [cursor=pointer]:
+            - /url: /
+            - generic [ref=f17e10]: 
+            - text: Home
+        - listitem [ref=f17e11]:
+          - link " Find Owners" [ref=f17e12] [cursor=pointer]:
+            - /url: /owners/find
+            - generic [ref=f17e13]: 
+            - text: Find Owners
+        - listitem [ref=f17e14]:
+          - link " Veterinarians" [ref=f17e15] [cursor=pointer]:
+            - /url: /vets.html
+            - generic [ref=f17e16]: 
+            - text: Veterinarians
+        - listitem [ref=f17e17]:
+          - link " Error" [ref=f17e18] [cursor=pointer]:
+            - /url: /oups
+            - generic [ref=f17e19]: 
+            - text: Error
+  - generic [ref=f17e21]:
+    - heading "Veterinarians" [level=2] [ref=f17e22]
+    - table [ref=f17e23]:
+      - rowgroup [ref=f17e24]:
+        - row [ref=f17e25]:
+          - columnheader "Name" [ref=f17e26]
+          - columnheader "Specialties" [ref=f17e27]
+      - rowgroup [ref=f17e28]:
+        - row [ref=f17e29]:
+          - cell "Sharon Jenkins" [ref=f17e30]
+          - cell "none" [ref=f17e31]
+    - generic [ref=f17e32]:
+      - text: pages [
+      - link "1" [ref=f17e34] [cursor=pointer]:
+        - /url: /vets.html?page=1
+      - generic [ref=f17e35]: "2"
+      - text: "]"
+      - link "" [ref=f17e37] [cursor=pointer]:
+        - /url: /vets.html?page=1
+      - link "" [ref=f17e39] [cursor=pointer]:
+        - /url: /vets.html?page=1
+      - generic "Next" [ref=f17e41]: 
+      - generic "Last" [ref=f17e43]: 
+    - img "VMware Tanzu Logo" [ref=f17e47]

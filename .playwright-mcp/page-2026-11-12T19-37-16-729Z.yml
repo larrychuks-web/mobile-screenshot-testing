@@ -1,0 +1,62 @@
+- generic [active] [ref=f23e1]:
+  - navigation [ref=f23e2]:
+    - generic [ref=f23e3]:
+      - link [ref=f23e4] [cursor=pointer]:
+        - /url: /
+      - list [ref=f23e7]:
+        - listitem [ref=f23e8]:
+          - link " Home" [ref=f23e9] [cursor=pointer]:
+            - /url: /
+            - generic [ref=f23e10]: 
+            - text: Home
+        - listitem [ref=f23e11]:
+          - link " Find Owners" [ref=f23e12] [cursor=pointer]:
+            - /url: /owners/find
+            - generic [ref=f23e13]: 
+            - text: Find Owners
+        - listitem [ref=f23e14]:
+          - link " Veterinarians" [ref=f23e15] [cursor=pointer]:
+            - /url: /vets.html
+            - generic [ref=f23e16]: 
+            - text: Veterinarians
+        - listitem [ref=f23e17]:
+          - link " Error" [ref=f23e18] [cursor=pointer]:
+            - /url: /oups
+            - generic [ref=f23e19]: 
+            - text: Error
+  - generic [ref=f23e21]:
+    - heading "Owner" [level=2] [ref=f23e22]
+    - generic [ref=f23e23]:
+      - generic [ref=f23e24]:
+        - generic [ref=f23e25]:
+          - generic [ref=f23e26]: First Name
+          - generic [ref=f23e27]:
+            - textbox "First Name" [ref=f23e29]
+            - generic [aria-hidden] [ref=f23e30]: 
+            - text: must not be blank
+        - generic [ref=f23e31]:
+          - generic [ref=f23e32]: Last Name
+          - generic [ref=f23e33]:
+            - textbox "Last Name" [ref=f23e35]
+            - generic [aria-hidden] [ref=f23e36]: 
+            - text: must not be blank
+        - generic [ref=f23e37]:
+          - generic [ref=f23e38]: Address
+          - generic [ref=f23e39]:
+            - textbox "Address" [ref=f23e41]
+            - generic [aria-hidden] [ref=f23e42]: 
+            - text: must not be blank
+        - generic [ref=f23e43]:
+          - generic [ref=f23e44]: City
+          - generic [ref=f23e45]:
+            - textbox "City" [ref=f23e47]
+            - generic [aria-hidden] [ref=f23e48]: 
+            - text: must not be blank
+        - generic [ref=f23e49]:
+          - generic [ref=f23e50]: Telephone
+          - generic [ref=f23e51]:
+            - textbox "Telephone" [ref=f23e53]
+            - generic [aria-hidden] [ref=f23e54]: 
+            - generic [ref=f23e55]: must not be blankTelephone must be a 10-digit number
+      - button "Add Owner" [ref=f23e58] [cursor=pointer]
+    - img "VMware Tanzu Logo" [ref=f23e62]

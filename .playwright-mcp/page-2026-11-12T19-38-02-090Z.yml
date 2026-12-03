@@ -1,0 +1,62 @@
+- generic [active] [ref=f27e1]:
+  - navigation [ref=f27e2]:
+    - generic [ref=f27e3]:
+      - link [ref=f27e4] [cursor=pointer]:
+        - /url: /
+      - list [ref=f27e7]:
+        - listitem [ref=f27e8]:
+          - link " Home" [ref=f27e9] [cursor=pointer]:
+            - /url: /
+            - generic [ref=f27e10]: 
+            - text: Home
+        - listitem [ref=f27e11]:
+          - link " Find Owners" [ref=f27e12] [cursor=pointer]:
+            - /url: /owners/find
+            - generic [ref=f27e13]: 
+            - text: Find Owners
+        - listitem [ref=f27e14]:
+          - link " Veterinarians" [ref=f27e15] [cursor=pointer]:
+            - /url: /vets.html
+            - generic [ref=f27e16]: 
+            - text: Veterinarians
+        - listitem [ref=f27e17]:
+          - link " Error" [ref=f27e18] [cursor=pointer]:
+            - /url: /oups
+            - generic [ref=f27e19]: 
+            - text: Error
+  - generic [ref=f27e21]:
+    - heading "Veterinarians" [level=2] [ref=f27e22]
+    - table [ref=f27e23]:
+      - rowgroup [ref=f27e24]:
+        - row [ref=f27e25]:
+          - columnheader "Name" [ref=f27e26]
+          - columnheader "Specialties" [ref=f27e27]
+      - rowgroup [ref=f27e28]:
+        - row [ref=f27e29]:
+          - cell "James Carter" [ref=f27e30]
+          - cell "none" [ref=f27e31]
+        - row [ref=f27e32]:
+          - cell "Helen Leary" [ref=f27e33]
+          - cell "radiology" [ref=f27e34]
+        - row [ref=f27e35]:
+          - cell "Linda Douglas" [ref=f27e36]
+          - cell "dentistry surgery" [ref=f27e37]
+        - row [ref=f27e38]:
+          - cell "Rafael Ortega" [ref=f27e39]
+          - cell "surgery" [ref=f27e40]
+        - row [ref=f27e41]:
+          - cell "Henry Stevens" [ref=f27e42]
+          - cell "radiology" [ref=f27e43]
+    - generic [ref=f27e44]:
+      - text: pages [
+      - generic [ref=f27e45]: "1"
+      - link "2" [ref=f27e47] [cursor=pointer]:
+        - /url: /vets.html?page=2
+      - text: "]"
+      - generic "First" [ref=f27e49]: 
+      - generic "Previous" [ref=f27e51]: 
+      - link "" [ref=f27e53] [cursor=pointer]:
+        - /url: /vets.html?page=2
+      - link "" [ref=f27e55] [cursor=pointer]:
+        - /url: /vets.html?page=2
+    - img "VMware Tanzu Logo" [ref=f27e59]

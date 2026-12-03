@@ -1,0 +1,64 @@
+- generic [active] [ref=f3e1]:
+  - navigation [ref=f3e2]:
+    - generic [ref=f3e3]:
+      - link [ref=f3e4] [cursor=pointer]:
+        - /url: /
+      - list [ref=f3e7]:
+        - listitem [ref=f3e8]:
+          - link " Home" [ref=f3e9] [cursor=pointer]:
+            - /url: /
+            - generic [ref=f3e10]: 
+            - text: Home
+        - listitem [ref=f3e11]:
+          - link " Find Owners" [ref=f3e12] [cursor=pointer]:
+            - /url: /owners/find
+            - generic [ref=f3e13]: 
+            - text: Find Owners
+        - listitem [ref=f3e14]:
+          - link " Veterinarians" [ref=f3e15] [cursor=pointer]:
+            - /url: /vets.html
+            - generic [ref=f3e16]: 
+            - text: Veterinarians
+        - listitem [ref=f3e17]:
+          - link " Error" [ref=f3e18] [cursor=pointer]:
+            - /url: /oups
+            - generic [ref=f3e19]: 
+            - text: Error
+  - generic [ref=f3e21]:
+    - heading "New Visit" [level=2] [ref=f3e22]
+    - text: Pet
+    - table [ref=f3e23]:
+      - rowgroup [ref=f3e24]:
+        - row [ref=f3e25]:
+          - columnheader "Name" [ref=f3e26]
+          - columnheader "Birth Date" [ref=f3e27]
+          - columnheader "Type" [ref=f3e28]
+          - columnheader "Owner" [ref=f3e29]
+      - rowgroup [ref=f3e30]:
+        - row [ref=f3e31]:
+          - cell "QaBingo20261112" [ref=f3e32]
+          - cell "2024-01-15" [ref=f3e33]
+          - cell "dog" [ref=f3e34]
+          - cell "QaFlow20261112 Owner" [ref=f3e35]
+    - generic [ref=f3e36]:
+      - generic [ref=f3e37]:
+        - generic [ref=f3e38]:
+          - generic [ref=f3e39]: Date
+          - textbox "Date" [ref=f3e42]: 2026-11-13
+        - generic [ref=f3e43]:
+          - generic [ref=f3e44]: Description
+          - generic [ref=f3e45]:
+            - textbox "Description" [ref=f3e47]
+            - generic [aria-hidden] [ref=f3e48]: 
+            - text: must not be blank
+      - button "Add Visit" [ref=f3e51] [cursor=pointer]
+    - text: Previous Visits
+    - table [ref=f3e52]:
+      - rowgroup [ref=f3e53]:
+        - row [ref=f3e54]:
+          - columnheader "Date" [ref=f3e55]
+          - columnheader "Description" [ref=f3e56]
+        - row [ref=f3e57]:
+          - cell "2026-11-13" [ref=f3e58]
+          - cell "QA wellness check" [ref=f3e59]
+    - img "VMware Tanzu Logo" [ref=f3e63]

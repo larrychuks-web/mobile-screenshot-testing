@@ -1,0 +1,76 @@
+- generic [active] [ref=f35e1]:
+  - navigation [ref=f35e2]:
+    - generic [ref=f35e3]:
+      - link [ref=f35e4] [cursor=pointer]:
+        - /url: /
+      - list [ref=f35e7]:
+        - listitem [ref=f35e8]:
+          - link " Home" [ref=f35e9] [cursor=pointer]:
+            - /url: /
+            - generic [ref=f35e10]: 
+            - text: Home
+        - listitem [ref=f35e11]:
+          - link " Find Owners" [ref=f35e12] [cursor=pointer]:
+            - /url: /owners/find
+            - generic [ref=f35e13]: 
+            - text: Find Owners
+        - listitem [ref=f35e14]:
+          - link " Veterinarians" [ref=f35e15] [cursor=pointer]:
+            - /url: /vets.html
+            - generic [ref=f35e16]: 
+            - text: Veterinarians
+        - listitem [ref=f35e17]:
+          - link " Error" [ref=f35e18] [cursor=pointer]:
+            - /url: /oups
+            - generic [ref=f35e19]: 
+            - text: Error
+  - generic [ref=f35e21]:
+    - heading "Owner Information" [level=2] [ref=f35e22]
+    - table [ref=f35e23]:
+      - rowgroup [ref=f35e24]:
+        - row [ref=f35e25]:
+          - rowheader "Name" [ref=f35e26]
+          - cell "QaFlow20261112 Owner" [ref=f35e27]
+        - row [ref=f35e28]:
+          - rowheader "Address" [ref=f35e29]
+          - cell "100 Test Lane" [ref=f35e30]
+        - row [ref=f35e31]:
+          - rowheader "City" [ref=f35e32]
+          - cell "Testville" [ref=f35e33]
+        - row [ref=f35e34]:
+          - rowheader "Telephone" [ref=f35e35]
+          - cell "5558675309" [ref=f35e36]
+    - link "Edit Owner" [ref=f35e37] [cursor=pointer]:
+      - /url: 11/edit
+    - link "Add New Pet" [ref=f35e38] [cursor=pointer]:
+      - /url: 11/pets/new
+    - heading "Pets and Visits" [level=2] [ref=f35e39]
+    - table [ref=f35e40]:
+      - rowgroup [ref=f35e41]:
+        - row [ref=f35e42]:
+          - cell [ref=f35e43]:
+            - generic [ref=f35e44]:
+              - term [ref=f35e45]: Name
+              - definition [ref=f35e46]: QaBingo20261112
+              - term [ref=f35e47]: Birth Date
+              - definition [ref=f35e48]: 2024-01-15
+              - term [ref=f35e49]: Type
+              - definition [ref=f35e50]: dog
+          - cell [ref=f35e51]:
+            - table [ref=f35e52]:
+              - rowgroup [ref=f35e53]:
+                - row [ref=f35e54]:
+                  - columnheader "Visit Date" [ref=f35e55]
+                  - columnheader "Description" [ref=f35e56]
+              - rowgroup [ref=f35e57]:
+                - row [ref=f35e58]:
+                  - cell "2026-11-13" [ref=f35e59]
+                  - cell "QA wellness check" [ref=f35e60]
+                - row [ref=f35e61]:
+                  - cell [ref=f35e62]:
+                    - link "Edit Pet" [ref=f35e63] [cursor=pointer]:
+                      - /url: 11/pets/14/edit
+                  - cell [ref=f35e64]:
+                    - link "Add Visit" [ref=f35e65] [cursor=pointer]:
+                      - /url: 11/pets/14/visits/new
+    - img "VMware Tanzu Logo" [ref=f35e69]

@@ -1,0 +1,50 @@
+- generic [active] [ref=e1]:
+  - navigation [ref=e2]:
+    - generic [ref=e3]:
+      - link [ref=e4] [cursor=pointer]:
+        - /url: /
+      - list [ref=e7]:
+        - listitem [ref=e8]:
+          - link " Home" [ref=e9] [cursor=pointer]:
+            - /url: /
+            - generic [ref=e10]: 
+            - text: Home
+        - listitem [ref=e11]:
+          - link " Find Owners" [ref=e12] [cursor=pointer]:
+            - /url: /owners/find
+            - generic [ref=e13]: 
+            - text: Find Owners
+        - listitem [ref=e14]:
+          - link " Veterinarians" [ref=e15] [cursor=pointer]:
+            - /url: /vets.html
+            - generic [ref=e16]: 
+            - text: Veterinarians
+        - listitem [ref=e17]:
+          - link " Error" [ref=e18] [cursor=pointer]:
+            - /url: /oups
+            - generic [ref=e19]: 
+            - text: Error
+  - generic [ref=e21]:
+    - heading "New Pet" [level=2] [ref=e22]
+    - generic [ref=e23]:
+      - generic [ref=e24]:
+        - generic [ref=e25]:
+          - generic [ref=e26]: Owner
+          - generic [ref=e27]: QaSecondPetOwner20261112 QATest
+        - generic [ref=e28]:
+          - generic [ref=e29]: Name
+          - textbox "Name" [ref=e32]
+        - generic [ref=e33]:
+          - generic [ref=e34]: Birth Date
+          - textbox "Birth Date" [ref=e37]
+        - generic [ref=e38]:
+          - generic [ref=e39]: Type
+          - combobox "Type" [ref=e41]:
+            - option "bird" [selected]
+            - option "cat"
+            - option "dog"
+            - option "hamster"
+            - option "lizard"
+            - option "snake"
+      - button "Add Pet" [ref=e44] [cursor=pointer]
+    - img "VMware Tanzu Logo" [ref=e48]

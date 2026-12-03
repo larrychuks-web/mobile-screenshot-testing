@@ -1,0 +1,56 @@
+- generic [active] [ref=f26e1]:
+  - navigation [ref=f26e2]:
+    - generic [ref=f26e3]:
+      - link [ref=f26e4] [cursor=pointer]:
+        - /url: /
+      - list [ref=f26e7]:
+        - listitem [ref=f26e8]:
+          - link " Home" [ref=f26e9] [cursor=pointer]:
+            - /url: /
+            - generic [ref=f26e10]: 
+            - text: Home
+        - listitem [ref=f26e11]:
+          - link " Find Owners" [ref=f26e12] [cursor=pointer]:
+            - /url: /owners/find
+            - generic [ref=f26e13]: 
+            - text: Find Owners
+        - listitem [ref=f26e14]:
+          - link " Veterinarians" [ref=f26e15] [cursor=pointer]:
+            - /url: /vets.html
+            - generic [ref=f26e16]: 
+            - text: Veterinarians
+        - listitem [ref=f26e17]:
+          - link " Error" [ref=f26e18] [cursor=pointer]:
+            - /url: /oups
+            - generic [ref=f26e19]: 
+            - text: Error
+  - generic [ref=f26e21]:
+    - heading "New Pet" [level=2] [ref=f26e22]
+    - generic [ref=f26e23]:
+      - generic [ref=f26e24]:
+        - generic [ref=f26e25]:
+          - generic [ref=f26e26]: Owner
+          - generic [ref=f26e27]: QaFlow20261112 Owner
+        - generic [ref=f26e28]:
+          - generic [ref=f26e29]: Name
+          - generic [ref=f26e30]:
+            - textbox "Name" [ref=f26e32]
+            - generic [aria-hidden] [ref=f26e33]: 
+            - text: is required
+        - generic [ref=f26e34]:
+          - generic [ref=f26e35]: Birth Date
+          - generic [ref=f26e36]:
+            - textbox "Birth Date" [ref=f26e38]
+            - generic [aria-hidden] [ref=f26e39]: 
+            - text: is required
+        - generic [ref=f26e40]:
+          - generic [ref=f26e41]: Type
+          - combobox "Type" [ref=f26e43]:
+            - option "bird" [selected]
+            - option "cat"
+            - option "dog"
+            - option "hamster"
+            - option "lizard"
+            - option "snake"
+      - button "Add Pet" [ref=f26e46] [cursor=pointer]
+    - img "VMware Tanzu Logo" [ref=f26e50]

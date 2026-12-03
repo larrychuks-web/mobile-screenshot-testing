@@ -1,0 +1,73 @@
+- generic [active] [ref=f3e1]:
+  - navigation [ref=f3e2]:
+    - generic [ref=f3e3]:
+      - link [ref=f3e4] [cursor=pointer]:
+        - /url: /
+      - list [ref=f3e7]:
+        - listitem [ref=f3e8]:
+          - link " Home" [ref=f3e9] [cursor=pointer]:
+            - /url: /
+            - generic [ref=f3e10]: 
+            - text: Home
+        - listitem [ref=f3e11]:
+          - link " Find Owners" [ref=f3e12] [cursor=pointer]:
+            - /url: /owners/find
+            - generic [ref=f3e13]: 
+            - text: Find Owners
+        - listitem [ref=f3e14]:
+          - link " Veterinarians" [ref=f3e15] [cursor=pointer]:
+            - /url: /vets.html
+            - generic [ref=f3e16]: 
+            - text: Veterinarians
+        - listitem [ref=f3e17]:
+          - link " Error" [ref=f3e18] [cursor=pointer]:
+            - /url: /oups
+            - generic [ref=f3e19]: 
+            - text: Error
+  - generic [ref=f3e21]:
+    - heading "Owner Information" [level=2] [ref=f3e22]
+    - table [ref=f3e23]:
+      - rowgroup [ref=f3e24]:
+        - row [ref=f3e25]:
+          - rowheader "Name" [ref=f3e26]
+          - cell "Betty Davis" [ref=f3e27]
+        - row [ref=f3e28]:
+          - rowheader "Address" [ref=f3e29]
+          - cell "638 Cardinal Ave." [ref=f3e30]
+        - row [ref=f3e31]:
+          - rowheader "City" [ref=f3e32]
+          - cell "Sun Prairie" [ref=f3e33]
+        - row [ref=f3e34]:
+          - rowheader "Telephone" [ref=f3e35]
+          - cell "6085551749" [ref=f3e36]
+    - link "Edit Owner" [ref=f3e37] [cursor=pointer]:
+      - /url: 2/edit
+    - link "Add New Pet" [ref=f3e38] [cursor=pointer]:
+      - /url: 2/pets/new
+    - heading "Pets and Visits" [level=2] [ref=f3e39]
+    - table [ref=f3e40]:
+      - rowgroup [ref=f3e41]:
+        - row [ref=f3e42]:
+          - cell [ref=f3e43]:
+            - generic [ref=f3e44]:
+              - term [ref=f3e45]: Name
+              - definition [ref=f3e46]: Basil
+              - term [ref=f3e47]: Birth Date
+              - definition [ref=f3e48]: 2012-08-06
+              - term [ref=f3e49]: Type
+              - definition [ref=f3e50]: hamster
+          - cell [ref=f3e51]:
+            - table [ref=f3e52]:
+              - rowgroup [ref=f3e53]:
+                - row [ref=f3e54]:
+                  - columnheader "Visit Date" [ref=f3e55]
+                  - columnheader "Description" [ref=f3e56]
+              - rowgroup [ref=f3e57]:
+                - row [ref=f3e58]:
+                  - cell [ref=f3e59]:
+                    - link "Edit Pet" [ref=f3e60] [cursor=pointer]:
+                      - /url: 2/pets/2/edit
+                  - cell [ref=f3e61]:
+                    - link "Add Visit" [ref=f3e62] [cursor=pointer]:
+                      - /url: 2/pets/2/visits/new
+    - img "VMware Tanzu Logo" [ref=f3e66]

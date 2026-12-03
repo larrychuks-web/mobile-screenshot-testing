@@ -1,0 +1,53 @@
+- generic [active] [ref=f10e1]:
+  - navigation [ref=f10e2]:
+    - generic [ref=f10e3]:
+      - link [ref=f10e4] [cursor=pointer]:
+        - /url: /
+      - list [ref=f10e7]:
+        - listitem [ref=f10e8]:
+          - link " Home" [ref=f10e9] [cursor=pointer]:
+            - /url: /
+            - generic [ref=f10e10]: 
+            - text: Home
+        - listitem [ref=f10e11]:
+          - link " Find Owners" [ref=f10e12] [cursor=pointer]:
+            - /url: /owners/find
+            - generic [ref=f10e13]: 
+            - text: Find Owners
+        - listitem [ref=f10e14]:
+          - link " Veterinarians" [ref=f10e15] [cursor=pointer]:
+            - /url: /vets.html
+            - generic [ref=f10e16]: 
+            - text: Veterinarians
+        - listitem [ref=f10e17]:
+          - link " Error" [ref=f10e18] [cursor=pointer]:
+            - /url: /oups
+            - generic [ref=f10e19]: 
+            - text: Error
+  - generic [ref=f10e21]:
+    - heading "New Pet" [level=2] [ref=f10e22]
+    - generic [ref=f10e23]:
+      - generic [ref=f10e24]:
+        - generic [ref=f10e25]:
+          - generic [ref=f10e26]: Owner
+          - generic [ref=f10e27]: QaFlow20261112 Owner
+        - generic [ref=f10e28]:
+          - generic [ref=f10e29]: Name
+          - generic [ref=f10e30]:
+            - textbox "Name" [ref=f10e32]: QaBingo20261112
+            - generic [aria-hidden] [ref=f10e33]: 
+            - text: is already in use
+        - generic [ref=f10e34]:
+          - generic [ref=f10e35]: Birth Date
+          - textbox "Birth Date" [ref=f10e38]: 2024-06-02
+        - generic [ref=f10e39]:
+          - generic [ref=f10e40]: Type
+          - combobox "Type" [ref=f10e42]:
+            - option "bird"
+            - option "cat" [selected]
+            - option "dog"
+            - option "hamster"
+            - option "lizard"
+            - option "snake"
+      - button "Add Pet" [ref=f10e45] [cursor=pointer]
+    - img "VMware Tanzu Logo" [ref=f10e49]

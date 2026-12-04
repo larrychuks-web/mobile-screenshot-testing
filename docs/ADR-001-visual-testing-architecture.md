@@ -19,5 +19,5 @@ states are injected through repository abstractions. CI verification is a
 separate offline lane and never records goldens automatically.
 
 The iOS implementation is architectural/proposed rather than executed in this
-checkout. BrowserStack execution is guarded by secrets and an Appium project;
-the project and hosted run are currently absent.
+checkout. Java Appium tests run on BrowserStack when credentials and the APK
+are available. The hosted GitHub Actions workflow itself has not been run.

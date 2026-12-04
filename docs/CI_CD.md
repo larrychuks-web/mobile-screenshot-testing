@@ -32,19 +32,18 @@ Configure these repository or environment secrets to enable the cloud job:
 | `BROWSERSTACK_USERNAME` | BrowserStack Automate account username |
 | `BROWSERSTACK_ACCESS_KEY` | BrowserStack Automate access key |
 
-The job requires an Android application module at `app/` and an Appium test
-project with `appium/package.json`, `appium/package-lock.json`, and an npm
-script named `test:browserstack`. It builds the debug APK, uploads it to
+The job requires an Android application module at `app/` and the Node/Maven
+Appium project with `appium/package.json`, `appium/package-lock.json`, and an
+npm script named `test:browserstack`. It builds the debug APK, uploads it to
 BrowserStack App Automate, exposes the returned app URL to the test process as
 `BROWSERSTACK_APP_URL`, and stores Gradle/Appium reports as artifacts.
 
 If either secret or a required project input is missing, the workflow reports
 the reason in its run summary and skips cloud execution. It does not expose
-secrets to pull-request jobs. The Android sample app exists, but this checkout
-does not yet contain the `appium/` test project, so cloud integration is a
-guarded workflow path, not a verified test integration. Android unit and Paparazzi tests plus 15 reference images are present. A forced
-local verification passed 19 tests and matched all 15 goldens; hosted CI and
-cloud execution remain unverified.
+secrets to pull-request jobs. The Java Appium suite has passed locally against
+BrowserStack; hosted workflow execution remains unverified. Android unit and
+Paparazzi tests plus 15 reference images are present. A forced local
+verification passed 19 tests and matched all 15 goldens.
 
 Workflows use the built-in `GITHUB_TOKEN` only for checkout with read-only
 `contents` permission. A separate personal access token is not required.

@@ -17,6 +17,7 @@ Completed locally:
 Remaining:
 
 - iOS implementation/XCTest execution.
-- Appium test project and BrowserStack execution.
+- Hosted GitHub Actions execution, iOS snapshot execution, and accessibility
+  audit.
 - Hosted CI verification.
 - Broader physical-device and accessibility execution.

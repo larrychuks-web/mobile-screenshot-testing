@@ -9,8 +9,8 @@
     "test:java:compile": "mvn -B -f pom.xml -DskipTests test"
   },
   "dependencies": {
-    "axios": "1.13.2",
+    "axios": "1.22.0",
     "dotenv": "16.6.1",
-    "form-data": "4.0.4"
+    "form-data": "4.0.6"
   }
 }

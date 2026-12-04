@@ -82,7 +82,7 @@ The application and test target share real UI and view models. At test startup, 
 
 ## Cross-platform automation
 
-Use Appium 2 with Java/JUnit/TestNG only for device-level smoke journeys: feed launch, navigation, offline/error recovery, and one or two screenshots on representative real/simulated devices. Appium is not used for pixel-fast component snapshots. BrowserStack App Automate is an optional compatibility lane behind credentials; it must not be presented as verified until a real run exists. Native snapshots are fast and deterministic; Appium is slower and supplemental.
+Use Appium 2 with Java/JUnit only for device-level smoke journeys: feed launch, fixture navigation, offline/error recovery, and a small set of device screenshots. Appium is not used for pixel-fast component snapshots. A four-test BrowserStack App Automate run is implemented for this demo; native snapshots remain the pixel baseline. Appium is slower and supplemental.
 
 ## Environment control
 

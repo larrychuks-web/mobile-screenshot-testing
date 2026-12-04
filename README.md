@@ -3,8 +3,8 @@
 This checkout contains a working Android NewsVisualLab news-feed app,
 deterministic fixtures and unit tests, Paparazzi screenshot tests, 15 committed
 golden PNGs, an evidence-backed visual-regression demo, and CI workflows.
-No Appium test project or iOS Xcode project is included. No BrowserStack or
-hosted CI run is claimed.
+The Java Appium project is included; there is no iOS Xcode project. No hosted
+GitHub Actions run is claimed. One manual BrowserStack App Automate run passed.
 
 ## CI workflows
 
@@ -16,12 +16,27 @@ hosted CI run is claimed.
   retained as workflow artifacts.
 - **BrowserStack Appium** runs on pushes to `main` and
   `visual_regression/**`, weekly, or by manual dispatch. It uses the checked-out
-  commit, requires the Android app plus a locked `appium/` npm test project, and
+  commit, requires the Android app plus the locked `appium/` Node/Maven test
+  project, and
   skips with a workflow-summary explanation if credentials or test inputs are
   missing. It is not run on pull requests, so untrusted pull-request code is
   never given cloud credentials.
 
 ## Commands and current limitations
+
+Run the Java Appium tests remotely from the `appium/` workspace (the runner
+loads BrowserStack credentials from the root `.env`):
+
+```bash
+cd appium
+npm install
+npm run test:browserstack
+```
+
+The latest local invocation passed four tests on a Samsung Galaxy S22 / Android
+12; see [`docs/BROWSERSTACK_APPIUM_REPORT.md`](docs/BROWSERSTACK_APPIUM_REPORT.md).
+The Android sample is automated, but there is no iOS Xcode project and no
+hosted GitHub Actions run is claimed.
 
 The configured screenshot commands are:
 

@@ -20,8 +20,8 @@ Status policy: **Verified** requires executed evidence, **Implemented** means co
 | Connected Pixel 6a launch | ADB install/start/screenshot | `:app:installDebug` | Live app screenshot at `docs/visual-regression-demo/pixel-6a-feed.png` | Verified |
 | iOS XCTest/SnapshotTesting | Strategy and Swift example only | No Xcode project/test target | No XCTest execution | Blocked |
 | Additional device/size matrix | Pixel 5 config plus 320 dp/1.3 override | No physical matrix | No separate profiles or devices | Blocked |
-| Appium on-device smoke | No `appium/` project | Workflow preflight | Guarded workflow skipped | Blocked |
-| BrowserStack cloud | Secrets/workflow only | No cloud build/session | No BrowserStack evidence | Blocked |
+| Appium on-device smoke | `appium/src/test/java/com/newsvisuallab/appium/` | `cd appium && npm run test:browserstack` | 4 Java/JUnit tests passed on Galaxy S22 / Android 12 | Verified |
+| BrowserStack cloud | Upload script + Java Appium suite | `npm run test:browserstack` | Actual device screenshots in `docs/browserstack-evidence/`; Surefire report | Verified |
 | Hosted GitHub Actions | 3 workflow YAML files | GitHub runner not executed | No hosted run | Blocked |
 | Allure HTML | JUnit/Paparazzi reports exist | Allure plugin task unavailable | No Allure HTML evidence | Blocked |
 | Accessibility audit | No semantic/contrast automation | Manual/TalkBack not run | No accessibility evidence | Blocked |

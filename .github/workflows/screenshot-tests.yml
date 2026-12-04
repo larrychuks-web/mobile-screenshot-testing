@@ -1,0 +1,73 @@
+name: Screenshot tests
+
+on:
+  pull_request:
+    branches:
+      - main
+  push:
+    branches:
+      - main
+      - "visual_regression/**"
+  schedule:
+    - cron: "0 5 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: screenshots-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  screenshots:
+    name: Paparazzi screenshot verification
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Verify pull-request and main-branch screenshots
+        if: >-
+          github.event_name != 'schedule' &&
+          !startsWith(github.ref, 'refs/heads/visual_regression/') &&
+          !startsWith(github.head_ref, 'visual_regression/')
+        run: >-
+          ./gradlew --no-daemon
+          :app:testDebugUnitTest
+          :app:verifyPaparazziDebug
+
+      - name: Verify expanded visual-regression coverage
+        if: >-
+          github.event_name == 'schedule' ||
+          startsWith(github.ref, 'refs/heads/visual_regression/') ||
+          startsWith(github.head_ref, 'visual_regression/')
+        run: >-
+          ./gradlew --no-daemon
+          :app:testDebugUnitTest
+          :app:verifyPaparazziDebug
+
+      - name: Upload screenshot results and diffs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: screenshot-test-results
+          path: |
+            app/build/reports/**
+            app/build/test-results/**
+            app/build/paparazzi/**
+            app/build/outputs/**
+          if-no-files-found: ignore
+          retention-days: 14

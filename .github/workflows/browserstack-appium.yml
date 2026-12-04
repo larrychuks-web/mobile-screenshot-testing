@@ -1,0 +1,126 @@
+name: BrowserStack Appium
+
+on:
+  push:
+    branches:
+      - main
+      - "visual_regression/**"
+  schedule:
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: browserstack-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  appium:
+    name: Appium cloud smoke tests
+    runs-on: ubuntu-latest
+    env:
+      BROWSERSTACK_USERNAME: ${{ secrets.BROWSERSTACK_USERNAME }}
+      BROWSERSTACK_ACCESS_KEY: ${{ secrets.BROWSERSTACK_ACCESS_KEY }}
+    steps:
+      - name: Check out the commit being tested
+        uses: actions/checkout@v4
+
+      - name: Check credentials and Appium test inputs
+        id: preflight
+        shell: bash
+        run: |
+          reasons=()
+          if [[ -z "$BROWSERSTACK_USERNAME" || -z "$BROWSERSTACK_ACCESS_KEY" ]]; then
+            reasons+=("BrowserStack secrets are not configured")
+          fi
+          if [[ ! -f app/build.gradle.kts ]]; then
+            reasons+=("Android app module is not present")
+          fi
+          if [[ ! -f appium/package.json || ! -f appium/package-lock.json ]]; then
+            reasons+=("locked Appium test project is not present at appium/")
+          fi
+
+          if (( ${#reasons[@]} > 0 )); then
+            reason=$(IFS='; '; echo "${reasons[*]}")
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+            echo "reason=$reason" >> "$GITHUB_OUTPUT"
+            echo "BrowserStack Appium skipped: $reason"
+            echo "BrowserStack Appium skipped: $reason" >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+
+          echo "ready=true" >> "$GITHUB_OUTPUT"
+          echo "BrowserStack credentials and Appium inputs are available." >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Set up Java
+        if: steps.preflight.outputs.ready == 'true'
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Set up Android SDK
+        if: steps.preflight.outputs.ready == 'true'
+        uses: android-actions/setup-android@v3
+
+      - name: Set up Gradle
+        if: steps.preflight.outputs.ready == 'true'
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Set up Node.js
+        if: steps.preflight.outputs.ready == 'true'
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: appium/package-lock.json
+
+      - name: Install Appium test dependencies
+        if: steps.preflight.outputs.ready == 'true'
+        working-directory: appium
+        run: npm ci
+
+      - name: Run static checks and build the Android app
+        if: steps.preflight.outputs.ready == 'true'
+        run: >-
+          ./gradlew --no-daemon
+          :app:lintDebug
+          :app:testDebugUnitTest
+          :app:assembleDebug
+
+      - name: Upload app to BrowserStack
+        id: upload-app
+        if: steps.preflight.outputs.ready == 'true'
+        shell: bash
+        run: |
+          response=$(curl --fail --silent --show-error \
+            --user "$BROWSERSTACK_USERNAME:$BROWSERSTACK_ACCESS_KEY" \
+            --form "file=@app/build/outputs/apk/debug/app-debug.apk" \
+            https://api-cloud.browserstack.com/app-automate/upload)
+          app_url=$(jq --exit-status --raw-output '.app_url' <<< "$response")
+          echo "::add-mask::$app_url"
+          echo "app_url=$app_url" >> "$GITHUB_OUTPUT"
+
+      - name: Run Appium tests on BrowserStack
+        if: steps.preflight.outputs.ready == 'true'
+        working-directory: appium
+        env:
+          BROWSERSTACK_APP_URL: ${{ steps.upload-app.outputs.app_url }}
+          BROWSERSTACK_USERNAME: ${{ secrets.BROWSERSTACK_USERNAME }}
+          BROWSERSTACK_ACCESS_KEY: ${{ secrets.BROWSERSTACK_ACCESS_KEY }}
+        run: npm run test:browserstack
+
+      - name: Upload Appium and Gradle reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: browserstack-appium-results
+          path: |
+            app/build/reports/**
+            app/build/test-results/**
+            appium/test-results/**
+            appium/reports/**
+          if-no-files-found: ignore
+          retention-days: 14

@@ -44,7 +44,7 @@ fun BreakingBanner(
             .fillMaxWidth()
             .clip(RoundedCornerShape(14.dp))
             .background(MaterialTheme.colorScheme.primary)
-            .padding(horizontal = 18.dp, vertical = 16.dp),
+            .padding(horizontal = 18.dp, vertical = 32.dp),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Box(

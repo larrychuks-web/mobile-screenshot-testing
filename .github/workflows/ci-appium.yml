@@ -1,4 +1,4 @@
-name: Android Emulator Appium Tests
+name: Local Appium Tests
 
 on:
   push:
@@ -13,7 +13,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: emulator-appium-${{ github.workflow }}-${{ github.ref }}
+  group: appium-${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -24,20 +24,16 @@ jobs:
       - name: Check out the commit being tested
         uses: actions/checkout@v4
 
-      - name: Check Appium Maven project inputs
+      - name: Check Appium test inputs
         id: preflight
         shell: bash
         run: |
-          echo "=== Repo root contents ==="
-          ls -la
-          echo "=== Appium folder contents ==="
-          ls -la appium/ || true
           reasons=()
           if [[ ! -f app/build.gradle.kts ]]; then
             reasons+=("Android app module is not present")
           fi
           if [[ ! -f appium/pom.xml ]]; then
-            reasons+=("Maven Appium project (pom.xml) is not present at appium/")
+            reasons+=("Maven Appium test project is not present at appium/pom.xml")
           fi
 
           if (( ${#reasons[@]} > 0 )); then
@@ -50,36 +46,38 @@ jobs:
           fi
 
           echo "ready=true" >> "$GITHUB_OUTPUT"
-          echo "Android app and Maven Appium project inputs are available." >> "$GITHUB_STEP_SUMMARY"
+          echo "Appium inputs are available." >> "$GITHUB_STEP_SUMMARY"
 
-      - name: Enable KVM for Android Emulator
+      - name: Enable KVM for Android Emulator hardware acceleration
         if: steps.preflight.outputs.ready == 'true'
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
-          ls -la /dev/kvm
 
-      - name: Set up Java and Maven Cache
+      - name: Set up Java
         if: steps.preflight.outputs.ready == 'true'
         uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: "21"
           cache: maven
-          cache-dependency-path: appium/pom.xml
+
+      - name: Set up Android SDK
+        if: steps.preflight.outputs.ready == 'true'
+        uses: android-actions/setup-android@v4
 
       - name: Set up Gradle
         if: steps.preflight.outputs.ready == 'true'
         uses: gradle/actions/setup-gradle@v4
 
-      - name: Set up Node.js (for Appium Server)
+      - name: Set up Node.js & Appium
         if: steps.preflight.outputs.ready == 'true'
         uses: actions/setup-node@v4
         with:
           node-version: "22"
 
-      - name: Install Appium Server and UiAutomator2 Driver
+      - name: Install Appium and UiAutomator2 driver
         if: steps.preflight.outputs.ready == 'true'
         run: |
           npm install -g appium
@@ -93,49 +91,44 @@ jobs:
           :app:testDebugUnitTest
           :app:assembleDebug
 
-      - name: Run Appium Java tests on Android 14 Emulator
+      - name: Run Maven Appium tests on Android Emulator
         if: steps.preflight.outputs.ready == 'true'
         uses: reactivecircus/android-emulator-runner@v2
         with:
           api-level: 34
           target: google_apis
           arch: x86_64
-          emulator-options: -no-snapshot-save -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none -camera-front none
-          disable-animations: true
+          profile: pixel_6
+          emulator-options: -no-snapshot-save -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim
+          working-directory: appium
           script: |
-            # Confirm emulator is online and get its exact serial (e.g., emulator-5554)
-            adb devices
-            DEVICE_SERIAL=$(adb devices | awk '/emulator-/{print $1; exit}')
-            echo "Connected emulator serial: $DEVICE_SERIAL"
-
             # Start Appium server in the background
-            appium --address 127.0.0.1 --port 4723 --log-level error &
+            appium --log-level error &
             APPIUM_PID=$!
-
-            # Wait until Appium server responds
-            echo "Waiting for Appium server to start..."
+            
+            # Wait for Appium server to become ready
             timeout 30 bash -c 'until curl -s http://127.0.0 > /dev/null; do sleep 1; done'
-
-            # Execute Maven tests passing the built APK path, Appium URL, and device UDID
-            mvn --batch-mode --file appium/pom.xml test \
-              -Dapk.path="${{ github.workspace }}/app/build/outputs/apk/debug/app-debug.apk" \
-              -Dappium.url="http://127.0.0.1:4723" \
-              -Dudid="$DEVICE_SERIAL"
+            
+            # Run Java Appium tests via Maven
+            APP_PATH="${{ github.workspace }}/app/build/outputs/apk/debug/app-debug.apk" \
+            APPIUM_URL="http://127.0.0.1:4723" \
+            mvn -B -f pom.xml test
             TEST_EXIT_CODE=$?
-
+            
             # Stop Appium server
             kill $APPIUM_PID || true
             exit $TEST_EXIT_CODE
 
-      - name: Upload Maven and Gradle reports
+      - name: Upload Appium and Gradle reports
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: emulator-appium-results
+          name: local-appium-results
           path: |
             app/build/reports/**
             app/build/test-results/**
             appium/target/surefire-reports/**
-            appium/target/failsafe-reports/**
+            appium/test-results/**
+            appium/reports/**
           if-no-files-found: ignore
           retention-days: 14

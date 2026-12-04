@@ -1,0 +1,132 @@
+name: Android Emulator Appium Tests
+
+on:
+  push:
+    branches:
+      - main
+      - "visual_regression/**"
+  schedule:
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: emulator-appium-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  appium:
+    name: Appium emulator smoke tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the commit being tested
+        uses: actions/checkout@v4
+
+      - name: Check Appium Maven project inputs
+        id: preflight
+        shell: bash
+        run: |
+          echo "=== Repo root contents ==="
+          ls -la
+          echo "=== Appium folder contents ==="
+          ls -la appium/ || true
+          reasons=()
+          if [[ ! -f app/build.gradle.kts ]]; then
+            reasons+=("Android app module is not present")
+          fi
+          if [[ ! -f appium/pom.xml ]]; then
+            reasons+=("Maven Appium project (pom.xml) is not present at appium/")
+          fi
+
+          if (( ${#reasons[@]} > 0 )); then
+            reason=$(IFS='; '; echo "${reasons[*]}")
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+            echo "reason=$reason" >> "$GITHUB_OUTPUT"
+            echo "Appium tests skipped: $reason"
+            echo "Appium tests skipped: $reason" >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+
+          echo "ready=true" >> "$GITHUB_OUTPUT"
+          echo "Android app and Maven Appium project inputs are available." >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Set up Java and Maven Cache
+        if: steps.preflight.outputs.ready == 'true'
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: maven
+          cache-dependency-path: appium/pom.xml
+
+      - name: Set up Android SDK
+        if: steps.preflight.outputs.ready == 'true'
+        uses: android-actions/setup-android@v4
+
+      - name: Set up Gradle
+        if: steps.preflight.outputs.ready == 'true'
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Set up Node.js (for Appium Server)
+        if: steps.preflight.outputs.ready == 'true'
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install Appium 2 Server and UiAutomator2 Driver
+        if: steps.preflight.outputs.ready == 'true'
+        run: |
+          npm install -g appium
+          appium driver install uiautomator2
+
+      - name: Run static checks and build the Android app
+        if: steps.preflight.outputs.ready == 'true'
+        run: >-
+          ./gradlew --no-daemon
+          :app:lintDebug
+          :app:testDebugUnitTest
+          :app:assembleDebug
+
+      - name: Run Appium Java tests on Android Emulator
+        if: steps.preflight.outputs.ready == 'true'
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          emulator-options: -no-snapshot-save -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim
+          disable-animations: true
+          script: |
+            # Start Appium server in the background
+            appium --address 127.0.0.1 --port 4723 --log-level error &
+            APPIUM_PID=$!
+
+            # Wait until Appium server responds
+            echo "Waiting for Appium server to start..."
+            timeout 30 bash -c 'until curl -s http://127.0.0 > /dev/null; do sleep 1; done'
+
+            # Execute Maven tests and pass the built APK path
+            mvn --batch-mode --file appium/pom.xml test \
+              -Dapk.path="${{ github.workspace }}/app/build/outputs/apk/debug/app-debug.apk" \
+              -Dappium.url="http://127.0.0.1:4723"
+            TEST_EXIT_CODE=$?
+
+            # Stop Appium server
+            kill $APPIUM_PID || true
+            exit $TEST_EXIT_CODE
+
+      - name: Upload Maven and Gradle reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: emulator-appium-results
+          path: |
+            app/build/reports/**
+            app/build/test-results/**
+            appium/target/surefire-reports/**
+            appium/target/failsafe-reports/**
+          if-no-files-found: ignore
+          retention-days: 14

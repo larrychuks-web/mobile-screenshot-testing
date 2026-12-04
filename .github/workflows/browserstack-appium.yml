@@ -26,6 +26,8 @@ jobs:
     steps:
       - name: Check out the commit being tested
         uses: actions/checkout@v4
+        with:
+          submodules: recursive
 
       - name: Check credentials and Appium test inputs
         id: preflight
@@ -64,6 +66,8 @@ jobs:
       - name: Set up Android SDK
         if: steps.preflight.outputs.ready == 'true'
         uses: android-actions/setup-android@v3
+        with:
+          packages: platform-tools
 
       - name: Set up Gradle
         if: steps.preflight.outputs.ready == 'true'

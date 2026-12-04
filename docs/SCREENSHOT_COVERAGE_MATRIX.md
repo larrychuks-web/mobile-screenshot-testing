@@ -39,12 +39,12 @@ Snapshot methods live in `app/src/test/java/com/newsvisuallab/screenshots/NewsCo
 
 | Area | Status |
 |---|---|
-| Android device screenshot/interaction test | **Not run** — only install/launch was verified on Pixel 6a / Android 17; Paparazzi snapshots run on the JVM. |
+| Android device screenshot/interaction test | **Verified on BrowserStack** — four functional checks passed; the deliberate banner-height check failed on the regression branch. |
 | Additional physical sizes, densities, landscape, tablet/foldable | **Not covered** — no second Paparazzi device profile or device matrix. |
 | Full-feed dark appearance | **Not covered** — dark snapshots currently target breaking and premium components. |
 | Accessibility semantics, contrast automation, TalkBack | **Not verified** — no accessibility test/audit run is claimed. |
 | iOS XCTest / SnapshotTesting | **Blocked** — no iOS test execution in this workstream. |
-| Appium or BrowserStack | **Not run** — no device-cloud session or result is claimed. |
+| Appium or BrowserStack | **Executed** — Samsung Galaxy S22 / Android 12, 4 functional checks passed, 1 intentional layout-regression assertion failed. |
 | Controlled regression, failing visual diff, fix-and-rerun evidence | **Verified locally** — `32.dp` banner padding caused 3 snapshot failures; revert plus forced rerun passed. Evidence is in `docs/visual-regression-demo/`. |
 | Hosted CI execution | **Not verified** — local Gradle checks are not a GitHub Actions run. |
 

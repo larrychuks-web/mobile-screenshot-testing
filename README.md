@@ -3,8 +3,9 @@
 This checkout contains a working Android NewsVisualLab news-feed app,
 deterministic fixtures and unit tests, Paparazzi screenshot tests, 15 committed
 golden PNGs, an evidence-backed visual-regression demo, and CI workflows.
-No Appium test project or iOS Xcode project is included. No BrowserStack or
-hosted CI run is claimed.
+The `appium/` workspace contains Java Appium tests with a Node.js launcher.
+This checkout has no iOS Xcode project and no hosted GitHub Actions run is
+claimed.
 
 ## CI workflows
 
@@ -22,6 +23,19 @@ hosted CI run is claimed.
   never given cloud credentials.
 
 ## Commands and current limitations
+
+The `visual_regression` branch intentionally increases the breaking-banner
+padding. Its BrowserStack Appium suite is expected to fail the banner-height
+assertion while the remaining functional checks pass.
+
+```bash
+cd appium
+npm install
+BROWSERSTACK_FORCE_UPLOAD=1 npm run test:browserstack
+```
+
+See [`docs/BROWSERSTACK_APPIUM_REPORT.md`](docs/BROWSERSTACK_APPIUM_REPORT.md)
+for the observed BrowserStack outcome.
 
 The configured screenshot commands are:
 

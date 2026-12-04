@@ -101,23 +101,31 @@ jobs:
           profile: pixel_6
           emulator-options: -no-snapshot-save -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim
           working-directory: appium
-          script: |
-            # Start Appium server in the background
-            appium --log-level error &
-            APPIUM_PID=$!
-            
-            # Wait for Appium server to become ready
-            timeout 30 bash -c 'until curl -s http://127.0.0 > /dev/null; do sleep 1; done'
-            
-            # Run Java Appium tests via Maven
-            APP_PATH="${{ github.workspace }}/app/build/outputs/apk/debug/app-debug.apk" \
-            APPIUM_URL="http://127.0.0.1:4723" \
-            mvn -B -f pom.xml test
-            TEST_EXIT_CODE=$?
-            
-            # Stop Appium server
-            kill $APPIUM_PID || true
-            exit $TEST_EXIT_CODE
+          script: >-
+            bash -c '
+              set -e
+              appium --address 127.0.0.1 --port 4723 --log appium.log --log-level info &
+              APPIUM_PID=$!
+              trap "kill $APPIUM_PID 2>/dev/null || true" EXIT
+
+              echo "Waiting for Appium server..."
+              for i in $(seq 1 30); do
+                if curl -sf http://127.0.0 >/dev/null; then
+                  echo "Appium server is ready!"
+                  break
+                fi
+                if ! kill -0 $APPIUM_PID 2>/dev/null; then
+                  echo "Appium process exited unexpectedly:"
+                  cat appium.log
+                  exit 1
+                fi
+                sleep 1
+              done
+
+              APP_PATH="${{ github.workspace }}/app/build/outputs/apk/debug/app-debug.apk" \
+              APPIUM_URL="http://127.0.0.1:4723" \
+              mvn -B -f pom.xml test
+            '
 
       - name: Upload Appium and Gradle reports
         if: always()
@@ -130,5 +138,6 @@ jobs:
             appium/target/surefire-reports/**
             appium/test-results/**
             appium/reports/**
+            appium/appium.log
           if-no-files-found: ignore
           retention-days: 14

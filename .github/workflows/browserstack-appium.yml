@@ -26,13 +26,15 @@ jobs:
     steps:
       - name: Check out the commit being tested
         uses: actions/checkout@v4
-        with:
-          submodules: recursive
 
       - name: Check credentials and Appium test inputs
         id: preflight
         shell: bash
         run: |
+          echo "=== Repo root contents ==="
+          ls -la
+          echo "=== Appium folder contents ==="
+          ls -la appium/ || true
           reasons=()
           if [[ -z "$BROWSERSTACK_USERNAME" || -z "$BROWSERSTACK_ACCESS_KEY" ]]; then
             reasons+=("BrowserStack secrets are not configured")
@@ -66,8 +68,6 @@ jobs:
       - name: Set up Android SDK
         if: steps.preflight.outputs.ready == 'true'
         uses: android-actions/setup-android@v3
-        with:
-          packages: platform-tools
 
       - name: Set up Gradle
         if: steps.preflight.outputs.ready == 'true'

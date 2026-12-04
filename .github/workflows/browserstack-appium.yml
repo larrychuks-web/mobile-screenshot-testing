@@ -63,7 +63,7 @@ jobs:
 
       - name: Set up Android SDK
         if: steps.preflight.outputs.ready == 'true'
-        uses: android-actions/setup-android@v3
+        uses: android-actions/setup-android@v4
 
       - name: Set up Gradle
         if: steps.preflight.outputs.ready == 'true'

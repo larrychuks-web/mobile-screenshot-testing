@@ -24,30 +24,38 @@ abstract class BrowserStackAppTest {
 
     @BeforeAll
     static void startBrowserStackSession() throws Exception {
-        String username = requiredEnvironment("BROWSERSTACK_USERNAME");
-        String accessKey = requiredEnvironment("BROWSERSTACK_ACCESS_KEY");
-        String appId = requiredEnvironment("BROWSERSTACK_APP_ID");
-
         UiAutomator2Options options = new UiAutomator2Options()
-            .setDeviceName("Samsung Galaxy S22")
-            .setPlatformVersion("12.0")
             .setAutomationName("UiAutomator2")
-            .setApp(appId)
             .setAutoGrantPermissions(true);
-        options.setCapability("bstack:options", Map.of(
-            "userName", username,
-            "accessKey", accessKey,
-            "projectName", "NewsVisualLab",
-            "buildName", "NewsVisualLab Appium fixture and UI tests",
-            "sessionName", getClassName(),
-            "debug", true,
-            "networkLogs", true
-        ));
 
-        driver = new AndroidDriver(
-            new URL("https://hub-cloud.browserstack.com/wd/hub"),
-            options
-        );
+        String browserStackAppId = System.getenv("BROWSERSTACK_APP_ID");
+        if (browserStackAppId != null && !browserStackAppId.isBlank()) {
+            options.setDeviceName("Samsung Galaxy S22")
+                .setPlatformVersion("12.0")
+                .setApp(browserStackAppId);
+            options.setCapability("bstack:options", Map.of(
+                "userName", requiredEnvironment("BROWSERSTACK_USERNAME"),
+                "accessKey", requiredEnvironment("BROWSERSTACK_ACCESS_KEY"),
+                "projectName", "NewsVisualLab",
+                "buildName", "NewsVisualLab Appium fixture and UI tests",
+                "sessionName", getClassName(),
+                "debug", true,
+                "networkLogs", true
+            ));
+            driver = new AndroidDriver(
+                new URL("https://hub-cloud.browserstack.com/wd/hub"),
+                options
+            );
+        } else {
+            options.setDeviceName(System.getenv().getOrDefault(
+                "ANDROID_DEVICE_NAME",
+                "emulator-5554"
+            )).setApp(requiredEnvironment("APP_PATH"));
+            driver = new AndroidDriver(
+                new URL(requiredEnvironment("APPIUM_URL")),
+                options
+            );
+        }
         driver.manage().timeouts().implicitlyWait(Duration.ZERO);
     }
 

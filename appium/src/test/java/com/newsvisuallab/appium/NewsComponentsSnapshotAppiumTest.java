@@ -10,13 +10,31 @@ class NewsComponentsSnapshotAppiumTest extends BrowserStackAppTest {
         assertTrue(waitForText("EILMELDUNG").isDisplayed());
         assertTrue(waitForText("Bundestag einigt sich auf neues Zukunftspaket").isDisplayed());
         assertTrue(waitForText("Liveticker").isDisplayed());
-        captureScreenshot("breaking-banner-and-live-ticker.png");
+        assertTrue(waitForText("Koalition stellt Eckpunkte in Berlin vor").isDisplayed());
+        assertScreenMatchesGolden(
+            "com.newsvisuallab.screenshots_NewsComponentsSnapshotTest_populatedFeed_feed__populated.png",
+            "breaking-banner-and-live-ticker.png"
+        );
     }
 
     @Test
     void themeToggleChangesTheRenderedFeedAppearance() throws Exception {
-        waitForText("☾  Dunkel").click();
-        assertTrue(waitForText("☀  Hell").isDisplayed());
+        waitForTextContaining("Dunkel").click();
+        assertTrue(waitForTextContaining("Hell").isDisplayed());
+        assertTrue(scrollToText("Die stille Revolution auf Deutschlands Schienen").isDisplayed());
+        assertTrue(scrollToText("MORGEN+").isDisplayed());
         captureScreenshot("populated-feed-dark.png");
+    }
+
+    @Test
+    void longGermanHeadlineRendersInTheFeed() throws Exception {
+        assertScreenMatchesGolden(
+            "com.newsvisuallab.screenshots_NewsComponentsSnapshotTest_populatedFeed_feed__populated.png",
+            "long-german-headline-feed.png"
+        );
+        assertTrue(scrollToText(
+            "Bundestag beschliesst umfassendes Zukunftspaket: Was sich für Familien, "
+                + "Unternehmen und den Alltag in Deutschland jetzt ändert"
+        ).isDisplayed());
     }
 }

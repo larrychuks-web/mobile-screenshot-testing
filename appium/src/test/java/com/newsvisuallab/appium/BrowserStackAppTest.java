@@ -21,6 +21,7 @@ import org.openqa.selenium.support.ui.WebDriverWait;
 abstract class BrowserStackAppTest {
     protected static AndroidDriver driver;
     private static final String APP_PACKAGE = "com.newsvisuallab";
+    private static final Duration UI_ELEMENT_TIMEOUT = Duration.ofSeconds(90);
 
     @BeforeAll
     static void startBrowserStackSession() throws Exception {
@@ -74,7 +75,7 @@ abstract class BrowserStackAppTest {
     }
 
     protected WebElement waitForText(String text) {
-        return new WebDriverWait(driver, Duration.ofSeconds(45))
+        return new WebDriverWait(driver, UI_ELEMENT_TIMEOUT)
             .until(ExpectedConditions.visibilityOfElementLocated(
                 AppiumBy.androidUIAutomator(
                     "new UiSelector().text(\"" + escapeUiSelector(text) + "\")"
@@ -83,10 +84,11 @@ abstract class BrowserStackAppTest {
     }
 
     protected WebElement scrollToText(String text) {
-        return new WebDriverWait(driver, Duration.ofSeconds(30))
+        return new WebDriverWait(driver, UI_ELEMENT_TIMEOUT)
             .until(currentDriver -> currentDriver.findElement(
                 AppiumBy.androidUIAutomator(
                     "new UiScrollable(new UiSelector().scrollable(true))"
+                        + ".setAsVerticalList()"
                         + ".scrollIntoView(new UiSelector().text(\""
                         + escapeUiSelector(text) + "\"))"
                 )
